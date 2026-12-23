@@ -17,7 +17,7 @@ GitHub 소유자 계정으로 https://github.com/settings/personal-access-tokens
 
 ## 콘텐츠 운영
 홈 포스터/영상/사진, Photo 세부 분류, Video 세부 분류, Drama는 각각 독립적으로 관리합니다. Photo 첫 페이지는 Asian, Video 첫 페이지는 TVC와 같은 목록을 사용합니다. Home 사진의 모바일 대표 및 Photo 선택은 각각 1~4장, 순서는 별도 변경할 수 있습니다.
-사진 추가는 여러 장 선택, 압축 (긴 변 최대 1800px, JPEG), 순서 조정, 작품명 편집, 삭제를 지원합니다. 새 사진 최대 25장/커밋. 지원 포맷은 브라우저에서 읽을 수 있는 이미지입니다. HEIC는 브라우저에 따라 변환 후 업로드가 필요합니다. PNG 투명도는 JPEG 흰색 바탕으로 변환됩니다. 영상은 YouTube URL과 선택적 썸네일을 사용합니다. 원본 영상 업로드는 지원하지 않습니다.
+사진 추가는 여러 장 선택, 압축 (긴 변 최대 1800px, JPEG), 카드 드래그, 순번 직접 입력, 맨 앞으로/맨 뒤로 이동, 작품명 편집, 삭제를 지원합니다. 새 사진 최대 25장/커밋. 지원 포맷은 브라우저에서 읽을 수 있는 이미지입니다. HEIC는 브라우저에 따라 변환 후 업로드가 필요합니다. PNG 투명도는 JPEG 흰색 바탕으로 변환됩니다. 영상은 YouTube URL과 선택적 썸네일을 사용합니다. 원본 영상 업로드는 지원하지 않습니다.
 삭제는 해당 분류에서 제거하는 방식이며 다른 분류 및 저장소 원본은 보존합니다. 저장 및 게시 시 해당 변경을 단일 커밋으로 반영합니다. 다른 사용자가 먼저 커밋하면 중단하므로 최신 데이터를 다시 불러와 수정해야 합니다.
 
 ## Cloudflare Workers Git 연동
@@ -27,7 +27,7 @@ GitHub 소유자 계정으로 https://github.com/settings/personal-access-tokens
 - Root directory: 저장소 루트
 - wrangler.jsonc: static assets directory ./site
 
-관리자 게시 이후 Cloudflare 빌드가 성공하면 새 홈페이지가 반영됩니다. 실패했을 때 Workers & Pages의 histouch-web 배포 내역을 확인하세요. 별도 유료 백엔드나 이미지 호스팅을 추가하지 않았습니다. Cloudflare·GitHub의 무료 사용량과 저장소 용량 제한은 적용됩니다.
+관리자 게시 이후 Cloudflare 빌드가 성공하면 새 홈페이지가 반영됩니다. 관리자 상단에서 공개 배포 데이터와 GitHub 저장본을 비교해 반영 완료 여부를 표시합니다. 약 4분까지 확인하고, 이후에는 반영 확인 버튼으로 재확인할 수 있습니다. 여러 작품을 먼저 수정한 뒤 한 번만 게시하면 배포 시간을 줄일 수 있습니다. 실패했을 때 Workers & Pages의 histouch-web 배포 내역을 확인하세요. 별도 유료 백엔드나 이미지 호스팅을 추가하지 않았습니다. Cloudflare·GitHub의 무료 사용량과 저장소 용량 제한은 적용됩니다.
 
 ## 개발
 content.json, settings.json이 콘텐츠 원본입니다. 빌드 과정에서 site/*.html과 site/admin/data.json을 생성합니다. site의 생성 HTML은 직접 수정하지 말고 build.py와 mobile.py를 수정하세요. admin 코드 수정은 site/admin/index.html, admin.css, admin.js에서 진행합니다. admin-test.cjs는 현재 관리자 기능을 가상 DOM 및 가상 GitHub API로 확인하는 개발용 테스트입니다.
