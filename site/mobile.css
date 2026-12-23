@@ -69,3 +69,13 @@ body.open:not(.page-index) main{margin-top:68px}
 .page-index .cover{flex-shrink:0}
 .heading nav{mask-image:linear-gradient(90deg,black 95%,transparent);padding-right:32px}
 }
+
+/* Keep the player in the selected thumbnail's grid position. */
+.inline-video{min-width:0;width:100%;align-self:start;scroll-margin-top:78px}
+.inline-video iframe{display:block;width:100%;aspect-ratio:16/9;height:auto;min-height:200px;background:#111;border:0}
+.video-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;color:#514f4c}
+.video-actions a,.video-actions button{display:inline-flex;align-items:center;min-height:44px}
+.video-actions button{font-weight:600;justify-content:flex-end;min-width:60px;color:#171717}
+@media(max-width:1000px) and (pointer:coarse){
+ .inline-video{grid-column:1/-1}
+}

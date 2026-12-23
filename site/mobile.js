@@ -36,3 +36,62 @@ if(cover){
  swipe(cover,change);
 }
 swipe(document.querySelector('dialog img'),step=>document.querySelector(step>0?'dialog .next':'dialog .prev').click());
+
+// Load a single player only after the visitor selects a video.
+(() => {
+ const phone=matchMedia('(max-width:700px), (max-width:1000px) and (pointer:coarse)');
+ let current=null;
+ function closePlayer(restoreFocus=false){
+  if(!current)return;
+  const {panel,link}=current;
+  current=null;
+  panel.replaceWith(link);
+  if(restoreFocus)link.focus({preventScroll:true});
+ }
+ for(const link of document.querySelectorAll('a.clip')){
+  const url=new URL(link.href);
+  const id=url.searchParams.get('v');
+  if(url.origin!=='https://www.youtube.com'||url.pathname!=='/watch'||!/^[\w-]{11}$/.test(id||''))continue;
+  const label=link.getAttribute('aria-label')||'영상';
+  const title=label.replace(/ 유튜브에서 보기$/,'');
+  function updateLabel(){link.setAttribute('aria-label',phone.matches?title+' 이 자리에서 재생':label);}
+  updateLabel();
+  phone.addEventListener('change',updateLabel);
+  link.addEventListener('click',event=>{
+   if(!phone.matches||event.defaultPrevented||event.ctrlKey||event.metaKey||event.altKey||event.shiftKey||event.button>0)return;
+   event.preventDefault();
+   closePlayer();
+   const panel=document.createElement('div');
+   panel.className='inline-video';
+   const frame=document.createElement('iframe');
+   frame.title=title+' YouTube 플레이어';
+   frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
+   frame.allowFullscreen=true;
+   frame.referrerPolicy='strict-origin-when-cross-origin';
+   frame.src='https://www.youtube-nocookie.com/embed/'+id+'?playsinline=1&autoplay=1&rel=0';
+   const bar=document.createElement('div');
+   bar.className='video-actions';
+   const external=document.createElement('a');
+   external.href=link.href;
+   external.target='_blank';
+   external.rel='noopener';
+   external.textContent='YouTube에서 보기 ↗';
+   external.addEventListener('click',()=>setTimeout(()=>{if(current?.panel===panel)closePlayer();},0));
+   const close=document.createElement('button');
+   close.type='button';
+   close.textContent='닫기 ×';
+   close.setAttribute('aria-label','영상 닫기');
+   close.addEventListener('click',()=>closePlayer(true));
+   bar.append(external,close);
+   panel.append(frame,bar);
+   link.replaceWith(panel);
+   current={panel,link};
+   frame.focus({preventScroll:true});
+   panel.scrollIntoView({block:'nearest'});
+  });
+ }
+ document.addEventListener('keydown',event=>{
+  if(event.key==='Escape'&&current&&!document.body.classList.contains('open'))closePlayer(true);
+ });
+ window.addEventListener('pagehide',()=>closePlayer());
+})();
