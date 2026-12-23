@@ -37,6 +37,12 @@ function startSlider(box) {
   const play = box.querySelector('[data-play]');
   const counter = box.querySelector('output');
   const count = track.children.length;
+  if (count < 2) {
+    box.querySelector('[data-next]').disabled = true;
+    box.querySelector('[data-back]').disabled = true;
+    play.disabled = true;
+    return;
+  }
   let first = 0, busy = false, paused = false, timer;
   function schedule() {
     clearInterval(timer);
