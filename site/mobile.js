@@ -127,7 +127,7 @@ swipe(document.querySelector('dialog img'),step=>document.querySelector(step>0?'
    frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
    frame.allowFullscreen=true;
    frame.referrerPolicy='strict-origin-when-cross-origin';
-   frame.src='https://www.youtube-nocookie.com/embed/'+id+'?playsinline=1&autoplay=1&rel=0';
+   frame.src='https://www.youtube-nocookie.com/embed/'+id+'?playsinline=1&autoplay=1&rel=0'+(phone.matches?'':'&mute=1');
    const bar=document.createElement('div');
    bar.className='video-actions';
    const external=document.createElement('a');
