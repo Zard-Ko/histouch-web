@@ -1,0 +1,20 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HISTOUCH — Mobile Preview</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eae8e2;color:#201f1c;font:14px Arial,sans-serif;display:grid;place-content:center;min-height:100vh;gap:16px;padding:25px}
+nav{display:flex;justify-content:center;gap:16px}a{color:inherit;text-decoration:none;padding:5px}a:hover{text-decoration:underline}
+iframe{border:0;width:393px;height:852px;display:block;background:white;transform-origin:0 0}
+section{box-shadow:0 16px 46px #28252023;overflow:hidden;outline:7px solid #171714;border-radius:30px;margin:auto}
+@media(max-width:520px){body{padding:0;display:block}nav{display:none}section{outline:none;border-radius:0}}
+</style>
+<nav><a href="site/index.html" target="mobile">Home</a><a href="site/photo.html" target="mobile">Photo</a><a href="site/video.html" target="mobile">Video</a><a href="site/drama.html" target="mobile">Drama</a><a href="site/contact.html" target="mobile">Contact</a></nav>
+<section><iframe name="mobile" title="히즈터치 모바일 미리보기" src="site/index.html"></iframe></section>
+<script>
+function resize(){
+ const zoom=Math.min(1,(innerHeight-112)/852,(innerWidth-36)/393);
+ const frame=document.querySelector('iframe');
+ if(innerWidth<=520){location.replace('site/index.html');return}
+ frame.style.transform='scale('+zoom+')';
+ frame.parentElement.style.width=393*zoom+'px';frame.parentElement.style.height=852*zoom+'px';
+}
+resize();window.onresize=resize;
+</script></html>
