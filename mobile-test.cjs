@@ -9,7 +9,8 @@ map['.cover'].querySelectorAll=()=>images;
 const document={body:{classList:{toggle:(k,v)=>open=v,contains:()=>open}},getElementById:select,querySelector:select,addEventListener(){}};
 const phone={matches:true,addEventListener(){}};
 function videoElement(tag){
- return {...el(),tag,events:{},children:[],append(...items){this.children.push(...items)},
+ return {...el(),tag,classList:{add(){}},remove(){this.removed=true},replaceChildren(...nodes){this.children=nodes},querySelector(){return null},
+  showModal(){this.open=true},close(){this.open=false},events:{},children:[],append(...items){this.children.push(...items)},
   setAttribute(k,v){this[k]=v},getAttribute(k){return this[k]},addEventListener(k,fn){this.events[k]=fn},
   replaceWith(node){this.replacement=node},scrollIntoView(){}};
 }
@@ -41,5 +42,16 @@ const second=clips[1].replacement;
 second.children[1].children[1].events.click();
 assert.equal(second.replacement,clips[1]);
 phone.matches=false;
-assert(!click(clips[0]));
-console.log('Mobile video, switch, close, fallback and desktop navigation PASS');
+let viewer;
+document.body.append=d=>viewer=d;
+assert(click(clips[0]));
+assert(viewer.open);
+const panel=viewer.children[0],stage=panel.children[0],player=stage.children[0];
+assert(player.src.includes('embed/NBVrQxPxO3I'));
+assert.equal(player.style.visibility,'visible');
+viewer.events.click({target:stage});assert(viewer.open);
+viewer.events.click({target:viewer});assert(!viewer.open&&player.removed);
+assert(click(clips[1]));viewer.events.cancel({preventDefault(){}});assert(viewer.removed);
+assert(click(clips[0]));viewer.children[0].children[1].children[1].events.click();assert(viewer.removed);
+assert(!click(clips[1],{metaKey:true}));
+console.log('Mobile video, switch, close, fallback and desktop modal PASS');

@@ -41,9 +41,68 @@ swipe(document.querySelector('dialog img'),step=>document.querySelector(step>0?'
 (() => {
  const phone=matchMedia('(max-width:700px), (max-width:1000px) and (pointer:coarse)');
  let current=null;
+ function zoom(player,reverse=false){
+  const {stage,link,poster}=player;
+  if(!stage.animate||matchMedia('(prefers-reduced-motion: reduce)').matches)return null;
+  const a=link.getBoundingClientRect(),b=stage.getBoundingClientRect();
+  if(!a.width||!a.height||!b.width||!b.height)return null;
+  const origin='translate('+(a.left-b.left)+'px,'+(a.top-b.top)+'px) scale('+(a.width/b.width)+','+(a.height/b.height)+')';
+  const keys=[{transform:origin},{transform:'none'}];
+  if(poster)poster.hidden=false;
+  return stage.animate(reverse?keys.reverse():keys,{duration:reverse?220:340,easing:'cubic-bezier(.2,.75,.2,1)',fill:'both'});
+ }
+ function showDesktop(player,frame,bar,title){
+  const {link,panel}=player;
+  const dialog=document.createElement('dialog');
+  dialog.className='video-viewer';
+  dialog.setAttribute('aria-label',title+' 영상 재생');
+  const stage=document.createElement('div');
+  stage.className='video-stage';
+  const poster=link.querySelector('img')?.cloneNode(false);
+  if(poster){poster.alt='';poster.loading='eager';stage.append(poster);}
+  stage.append(frame);
+  panel.replaceChildren(stage,bar);
+  panel.className='video-panel';
+  dialog.append(panel);
+  Object.assign(player,{dialog,stage,poster,frame});
+  dialog.addEventListener('cancel',e=>{e.preventDefault();closePlayer(true);});
+  dialog.addEventListener('click',e=>{if(e.target===dialog)closePlayer(true);});
+  document.body.append(dialog);
+  dialog.showModal();
+  const reveal=()=>{
+   if(player.closing||current!==player)return;
+   if(poster)poster.hidden=true;
+   frame.style.visibility='visible';
+   bar.style.visibility='visible';
+   player.motion?.cancel();
+   player.motion=null;
+  };
+  player.motion=zoom(player);
+  if(player.motion)player.motion.onfinish=reveal;
+  else reveal();
+ }
  function closePlayer(restoreFocus=false){
   if(!current)return;
   const {panel,link}=current;
+  if(current.dialog){
+   const player=current;
+   if(player.closing&&restoreFocus)return;
+   player.closing=true;
+   player.motion?.cancel();
+   player.frame.remove();
+   const finish=()=>{
+    if(current!==player)return;
+    current=null;
+    player.dialog.close();
+    player.dialog.remove();
+    if(restoreFocus)link.focus({preventScroll:true});
+   };
+   player.dialog.classList.add('leaving');
+   player.motion=restoreFocus?zoom(player,true):null;
+   if(player.motion)player.motion.onfinish=finish;
+   else finish();
+   return;
+  }
   current=null;
   panel.replaceWith(link);
   if(restoreFocus)link.focus({preventScroll:true});
@@ -54,11 +113,11 @@ swipe(document.querySelector('dialog img'),step=>document.querySelector(step>0?'
   if(url.origin!=='https://www.youtube.com'||url.pathname!=='/watch'||!/^[\w-]{11}$/.test(id||''))continue;
   const label=link.getAttribute('aria-label')||'영상';
   const title=label.replace(/ 유튜브에서 보기$/,'');
-  function updateLabel(){link.setAttribute('aria-label',phone.matches?title+' 이 자리에서 재생':label);}
+  function updateLabel(){link.setAttribute('aria-label',phone.matches?title+' 이 자리에서 재생':title+' 확대 재생');}
   updateLabel();
   phone.addEventListener('change',updateLabel);
   link.addEventListener('click',event=>{
-   if(!phone.matches||event.defaultPrevented||event.ctrlKey||event.metaKey||event.altKey||event.shiftKey||event.button>0)return;
+   if(event.defaultPrevented||event.ctrlKey||event.metaKey||event.altKey||event.shiftKey||event.button>0)return;
    event.preventDefault();
    closePlayer();
    const panel=document.createElement('div');
@@ -84,8 +143,12 @@ swipe(document.querySelector('dialog img'),step=>document.querySelector(step>0?'
    close.addEventListener('click',()=>closePlayer(true));
    bar.append(external,close);
    panel.append(frame,bar);
-   link.replaceWith(panel);
    current={panel,link};
+   if(!phone.matches){
+    showDesktop(current,frame,bar,title);
+    return;
+   }
+   link.replaceWith(panel);
    frame.focus({preventScroll:true});
    panel.scrollIntoView({block:'nearest'});
   });
