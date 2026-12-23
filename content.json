@@ -171,6 +171,11 @@
   ],
   "home-photos": [
     {
+      "src": "assets/094ebd0ee4294f9b4794.jpeg",
+      "width": 700,
+      "height": 877
+    },
+    {
       "src": "assets/745d6f6c7ad8b209eed4.jpeg",
       "width": 700,
       "height": 873
@@ -222,11 +227,6 @@
     },
     {
       "src": "assets/a56ac23658859c2c6221.jpeg",
-      "width": 700,
-      "height": 877
-    },
-    {
-      "src": "assets/094ebd0ee4294f9b4794.jpeg",
       "width": 700,
       "height": 877
     },
