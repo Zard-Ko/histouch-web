@@ -58,7 +58,7 @@ for key,name in labels.items():
  elif key=='contact':body+=info+'<img class="map" src="assets/8be01ac62bb81fe4442e.png" alt="히즈터치 위치 안내">'
  elif key=='about':body+=f'<div class="bio"><img src="assets/b071899641ea571d5e4e.jpeg" alt="HISTOUCH Creative Studio"><p>{about}</p></div>'+info
  else:body+='<div class="'+('photos' if group=='photo' else 'clips')+'">'+tiles(items,name)+'</div>'
- footer=f'''</main><footer class="wrap"><span>© 2010 HISTOUCH</span>{email}<span>Korea &nbsp; 342-07-00994</span><a href="#top">TOP ↑</a></footer>
+ footer=f'''</main><footer class="wrap"><span>© 2010 HISTOUCH</span>{email}<span>Korea</span><a href="#top">TOP ↑</a></footer>
 <dialog aria-label="사진 확대"><button class="close" aria-label="닫기">×</button><button class="prev" aria-label="이전 사진">‹</button><img alt=""><button class="next" aria-label="다음 사진">›</button></dialog></body></html>'''
  (root/'site'/(key+'.html')).write_text(header+mobile(key,items,settings)+body+footer,encoding='utf8')
 
