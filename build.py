@@ -44,7 +44,8 @@ for key,name in labels.items():
  group='photo' if key in photos else 'video' if key in videos else key
  title='히즈터치 HISTOUCH | 푸드스타일링 & 미술' if key=='index' else f'{name} — 히즈터치 HISTOUCH'
  description='히즈터치 푸드스타일링 · 미술 스튜디오. TV 광고, 드라마, 지면 광고 및 제품 촬영 포트폴리오.' if key=='index' else f'히즈터치 미술 · 푸드스타일링 포트폴리오 — {name}'
- header=f'''<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(title)}</title><meta name="description" content="{escape(description)}"><link rel="canonical" href="{canonical(key)}"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="mobile.css"><script src="mobile.js" defer></script><script src="app.js" defer></script></head>
+ verification='<meta name="naver-site-verification" content="06a2c4ee474f879b9339f13b70eec185dc917cb2" />' if key=='index' else ''
+ header=f'''<!doctype html><html lang="ko"><head><meta charset="utf-8">{verification}<meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(title)}</title><meta name="description" content="{escape(description)}"><link rel="canonical" href="{canonical(key)}"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="mobile.css"><script src="mobile.js" defer></script><script src="app.js" defer></script></head>
 <body class="page-{key}"><header><div class="wrap bar"><a href="index.html"><img class="logo" src="assets/919c15174be0a5dc84c5.jpeg" alt="HISTOUCH"></a><button id="toggle" class="mobile" aria-expanded="false" aria-controls="menu" aria-label="메뉴 열기"></button><nav id="menu" aria-label="주 메뉴">{links(nav,group)}</nav></div></header><main class="wrap">'''
  tabs=photos if group=='photo' else videos if group=='video' else {}
  active={'photo':'asian','video':'tvc'}.get(key,key)
