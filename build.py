@@ -13,6 +13,10 @@ photos={'asian':'Asian','western':'Western','cafe':'Cafe','original-foods':'Orig
 videos={'tvc':'TVC','cj':'CJ제일제당','dorco':'도루코','emart':'이마트','seoul':'서울시 6구','locknlock':'락앤락','wmf':'WMF','sunjin':'선진포크'}
 nav={'index':'Home','about':'About Us','photo':'Photo','video':'Video','drama':'Drama','contact':'Contact'}
 labels={**nav,**photos,**videos}
+base_url='https://histouch.co.kr'
+def canonical(key):
+ key={'asian':'photo','tvc':'video'}.get(key,key)
+ return base_url+('/' if key=='index' else '/'+key)
 def links(group,active):
  return ''.join(f'<a href="{p}.html"'+(' aria-current="page"' if p==active else '')+'>'+name+'</a>' for p,name in group.items())
 def tiles(items,subject,slider=False):
@@ -38,7 +42,9 @@ info=f'''<div class="info"><div><h2>Studio</h2><p>{address}</p></div><div><h2>Te
 for key,name in labels.items():
  items=data.get({'photo':'asian','video':'tvc','index':'home-photos'}.get(key,key),[])
  group='photo' if key in photos else 'video' if key in videos else key
- header=f'''<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{name} — HISTOUCH</title><meta name="description" content="히즈터치 미술 · 푸드스타일링 포트폴리오 — {name}"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="mobile.css"><script src="mobile.js" defer></script><script src="app.js" defer></script></head>
+ title='히즈터치 HISTOUCH | 푸드스타일링 & 미술' if key=='index' else f'{name} — 히즈터치 HISTOUCH'
+ description='히즈터치 푸드스타일링 · 미술 스튜디오. TV 광고, 드라마, 지면 광고 및 제품 촬영 포트폴리오.' if key=='index' else f'히즈터치 미술 · 푸드스타일링 포트폴리오 — {name}'
+ header=f'''<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(title)}</title><meta name="description" content="{escape(description)}"><link rel="canonical" href="{canonical(key)}"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="mobile.css"><script src="mobile.js" defer></script><script src="app.js" defer></script></head>
 <body class="page-{key}"><header><div class="wrap bar"><a href="index.html"><img class="logo" src="assets/919c15174be0a5dc84c5.jpeg" alt="HISTOUCH"></a><button id="toggle" class="mobile" aria-expanded="false" aria-controls="menu" aria-label="메뉴 열기"></button><nav id="menu" aria-label="주 메뉴">{links(nav,group)}</nav></div></header><main class="wrap">'''
  tabs=photos if group=='photo' else videos if group=='video' else {}
  active={'photo':'asian','video':'tvc'}.get(key,key)
@@ -55,3 +61,6 @@ for key,name in labels.items():
  footer=f'''</main><footer class="wrap"><span>© 2010 HISTOUCH</span>{email}<span>Korea &nbsp; 342-07-00994</span><a href="#top">TOP ↑</a></footer>
 <dialog aria-label="사진 확대"><button class="close" aria-label="닫기">×</button><button class="prev" aria-label="이전 사진">‹</button><img alt=""><button class="next" aria-label="다음 사진">›</button></dialog></body></html>'''
  (root/'site'/(key+'.html')).write_text(header+mobile(key,items,settings)+body+footer,encoding='utf8')
+
+urls=list(dict.fromkeys(canonical(key) for key in labels))
+(root/'site/sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{url}</loc></url>\n' for url in urls)+'</urlset>\n',encoding='utf8')

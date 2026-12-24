@@ -1,6 +1,7 @@
 # HISTOUCH 운영 및 배포
-현재 운영 검토 주소: https://histouch-web.ymage00.workers.dev/
-관리자: https://histouch-web.ymage00.workers.dev/admin/
+정식 운영 주소: https://histouch.co.kr/
+WWW: https://www.histouch.co.kr/
+관리자: https://histouch.co.kr/admin/
 
 GitHub 공개 저장소 Zard-Ko/histouch-web의 main 브랜치를 Cloudflare Workers에 연결했습니다. 기존 사진 및 새로 게시한 사진은 공개 저장소에 저장됩니다. 비공개 원본, 아임웹 관리자 백업 또는 개인정보를 업로드하지 마세요.
 
@@ -25,11 +26,12 @@ GitHub 소유자 계정으로 https://github.com/settings/personal-access-tokens
 - Build command: python3 build.py && python3 check.py && node test.cjs && node mobile-test.cjs
 - Deploy command: npx wrangler deploy
 - Root directory: 저장소 루트
-- wrangler.jsonc: static assets directory ./site
+- wrangler.jsonc: static assets directory ./site, 프로덕션 맞춤 도메인 histouch.co.kr 및 www.histouch.co.kr
+- 기존 workers.dev 및 미리보기 URL은 국가별 접근 차단 우회 방지를 위해 비활성화합니다.
 
 관리자 게시 이후 Cloudflare 빌드가 성공하면 새 홈페이지가 반영됩니다. 관리자 상단에서 공개 배포 데이터와 GitHub 저장본을 비교해 반영 완료 여부를 표시합니다. 약 4분까지 확인하고, 이후에는 반영 확인 버튼으로 재확인할 수 있습니다. 여러 작품을 먼저 수정한 뒤 한 번만 게시하면 배포 시간을 줄일 수 있습니다. 실패했을 때 Workers & Pages의 histouch-web 배포 내역을 확인하세요. 별도 유료 백엔드나 이미지 호스팅을 추가하지 않았습니다. Cloudflare·GitHub의 무료 사용량과 저장소 용량 제한은 적용됩니다.
 
 ## 개발
 content.json, settings.json이 콘텐츠 원본입니다. 빌드 과정에서 site/*.html과 site/admin/data.json을 생성합니다. site의 생성 HTML은 직접 수정하지 말고 build.py와 mobile.py를 수정하세요. admin 코드 수정은 site/admin/index.html, admin.css, admin.js에서 진행합니다. admin-test.cjs는 현재 관리자 기능을 가상 DOM 및 가상 GitHub API로 확인하는 개발용 테스트입니다.
 
-기존 histouch.co.kr 도메인은 합의 전 변경하지 않습니다. _headers의 공개 페이지 검색 제외 설정은 도메인 전환 시 제거하되 /admin/*의 검색 제외 및 보안 헤더는 유지합니다.
+공개 페이지 검색 제외 설정은 제거했습니다. /admin/*의 검색 제외 및 보안 헤더는 유지합니다. 생성 페이지에 대표 주소(canonical)를 포함하며, sitemap.xml은 빌드 시 자동 생성됩니다. 중국 IP 차단은 Cloudflare histouch.co.kr 영역의 사용자 정의 보안 규칙에서 관리합니다. GitHub 공개 저장소는 이 규칙의 적용 대상이 아니므로 사진 원본의 무단 수집을 완전히 막을 수는 없습니다.

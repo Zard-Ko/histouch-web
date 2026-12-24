@@ -1,8 +1,19 @@
 {
   "name": "histouch-web",
   "compatibility_date": "2025-12-01",
-  "workers_dev": true,
+  "workers_dev": false,
   "assets": {
     "directory": "./site"
-  }
+  },
+  "preview_urls": false,
+  "routes": [
+    {
+      "pattern": "histouch.co.kr",
+      "custom_domain": true
+    },
+    {
+      "pattern": "www.histouch.co.kr",
+      "custom_domain": true
+    }
+  ]
 }

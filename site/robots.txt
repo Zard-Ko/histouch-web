@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://histouch.co.kr/sitemap.xml
